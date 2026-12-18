@@ -9,6 +9,7 @@ export interface Article {
   blocks: ArticleBlock[];
 }
 
+// TODO: 文章日期是原稿的日期，請換成真實發布日期
 export const articles: Article[] = [
   {
     slug: "australia-primary-school",

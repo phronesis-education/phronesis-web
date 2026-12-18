@@ -4,7 +4,7 @@ import { LearnMoreLink } from "./section";
 
 /**
  * 原稿還沒有內容的頁面：用內頁同款 Hero 告知建置中，並提供返回上層的連結。
- * 跟 PlaceholderPage 不同，這是給訪客看的正式畫面。
+ * 這是給訪客看的正式畫面。
  */
 export function ComingSoonPage({
   title,
