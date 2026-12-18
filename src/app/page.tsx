@@ -15,10 +15,10 @@ export const metadata: Metadata = {
   // absolute：首頁不套用 layout 的標題範本
   title: { absolute: TITLE },
   description:
-    "實聿國際教育（Phronesis Education）：線上英語課程與澳洲中小學插班規劃，15年以上經驗、98%申請成功率。加 LINE 免費諮詢，陪伴家長與孩子穩健啟程。",
+    "實聿國際教育（Phronesis Education）：線上英語課程與澳洲中小學插班規劃，98%申請成功率。加 LINE 免費諮詢，陪伴家長與孩子穩健啟程。",
   openGraph: {
     title: TITLE,
-    description: "線上英語課程與澳洲中小學插班規劃，15年以上經驗、98%申請成功率。加 LINE 免費諮詢。",
+    description: "線上英語課程與澳洲中小學插班規劃，98%申請成功率。加 LINE 免費諮詢。",
   },
   alternates: { canonical: "/" },
 };

@@ -36,15 +36,20 @@ src/
 │  ├─ page.tsx               首頁（已完成）
 │  ├─ globals.css            色票、動畫（從 Lovable 的 styles.css 搬來）
 │  ├─ not-found.tsx / error.tsx
-│  ├─ courses/               線上課程、prep-year-6、enrollment（建置中）
-│  ├─ about/ faq/            關於我們、常見問題（已完成）
-│  ├─ placement/ concierge/（建置中）
+│  ├─ courses/               線上課程總覽、prep-year-6、enrollment（已完成）
+│  │                         其他 8 個課程（year-7-10、university 等）是建置中頁面
+│  ├─ about/ faq/ placement/ 關於我們、常見問題、中小學插班（已完成）
+│  │                         placement/ 下的 school-guide、partner-schools、short-term 是建置中頁面
+│  ├─ concierge/             在地服務（已完成）
 │  └─ articles/ 與 articles/[slug]/（建置中，13 篇文章已會產生靜態頁）
 ├─ components/
 │  ├─ layout/                header（client）、footer
-│  ├─ shared/                CTABand、PageHero、SectionHeading、LineButton、WaveDivider、FAQItem、圖示
+│  ├─ shared/                CTABand、PageHero、SectionHeading、LineButton、WaveDivider、FAQItem、ClassroomCarousel、ComingSoonPage（給訪客看的建置中頁）、圖示
 │  ├─ home/                  首頁各區塊
-│  └─ about/                 關於我們各區塊
+│  ├─ about/                 關於我們各區塊
+│  ├─ placement/             中小學插班各區塊
+│  ├─ courses/               線上課程總覽、Prep ~ Year 6、報名頁各區塊
+│  └─ concierge/             在地服務各區塊、側邊目錄（client）
 └─ lib/
    ├─ site-config.ts         LINE 連結、主選單、社群連結（改選單只改這裡）
    ├─ articles.ts            文章資料（之後改成 MDX）
@@ -67,11 +72,12 @@ src/
 
 ## 待辦（TODO）
 
-- [ ] 逐頁搬移：~~關於我們~~ → ~~常見問題~~ → 中小學插班 → 線上課程三頁 → 在地服務 → 文章
+- [ ] 逐頁搬移：~~關於我們~~ → ~~常見問題~~ → ~~中小學插班~~ → 線上課程三頁（~~總覽~~、~~Prep ~ Year 6~~、~~報名~~） → ~~在地服務~~ → 文章
 - [ ] 首頁數據（98%、500+、100+）確認有依據
 - [ ] 首頁家長評價換成真實評價
 - [ ] Footer 社群連結填入真實網址（`site-config.ts`）
-- [ ] 線上課程選單中尚未建立的課程頁
+- [ ] 線上課程選單中的 8 個建置中課程頁補上內容
+- [ ] 中小學插班選單中的 3 個建置中頁面補上內容
 - [ ] Lovable CDN 上還沒下載的素材：hero 影片（hero-video.mp4）、phronesis-hero.png、koala-hero.png，原稿頁面目前都沒用到，可能不需要（課堂照片、founder-emu、kangaroo-main、koala-school、價目 PDF 已下載）
 - [ ] 文章改用 MDX、sitemap.ts、robots.ts、og:image、Squarespace 舊網址 301 轉址
 - [ ] GA4 與 LINE 按鈕點擊追蹤

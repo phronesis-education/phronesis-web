@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import logo from "@/assets/logo.png";
-import { COURSE_SUBMENU, LINE_URL, NAV_ITEMS } from "@/lib/site-config";
+import { LineButton } from "@/components/shared/line-button";
+import { COURSE_SUBMENU, NAV_ITEMS } from "@/lib/site-config";
 
 const dropdownLink =
   "block px-5 py-2.5 text-sm text-muted-foreground transition hover:bg-cream hover:text-coffee";
@@ -101,14 +102,12 @@ export function Header() {
           )}
         </nav>
 
-        <a
-          href={LINE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+        <LineButton
+          variant="text"
           className="inline-flex items-center gap-2 rounded-full bg-coffee px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-coffee/90"
         >
           即刻諮詢
-        </a>
+        </LineButton>
       </div>
 
       {/* 手機選單：橫向捲動 */}
