@@ -13,19 +13,13 @@
    ```
    打開 http://localhost:3000
 
-2. **換成真正的圖片素材**
-   `src/assets/` 目前放的是標著 PLACEHOLDER 的佔位圖，讓專案可以先跑起來。
-   把 Lovable 專案 clone 下來後，將它的 `src/assets/` 整個複製過來覆蓋：
+2. **圖片素材**
+   `src/assets/` 已經是 Lovable 的真正圖片，路徑跟原稿一樣，程式碼可以直接 import。
+   原稿裡還有一些目前沒用到的版本沒有搬過來，之後搬頁面需要時再從原稿複製：
    ```bash
-   cp -R ../phronesis-lovable/src/assets/. src/assets/
-   cp ../phronesis-lovable/public/favicon.png src/app/icon.png
+   cp ../web-design-read-only/src/assets/<檔名> src/assets/<檔名>
    ```
-   路徑維持一樣，程式碼就能直接讀到。
-
-   骨架目前用到的圖：
-   - `logo.png`、`hero-station-final-cutout.png`
-   - `decor/`：paper-plane、book、flag、tram、star、star-new、eucalyptus-new、cloud-new、pencil
-   - `mascot/wombat-text-2.png`
+   原稿裡 `.asset.json` 結尾的素材放在 Lovable CDN，本機讀不到，要從 Lovable 預覽網站另外下載。
 
 3. 上線前確認可以 build
    ```bash
@@ -43,12 +37,14 @@ src/
 │  ├─ globals.css            色票、動畫（從 Lovable 的 styles.css 搬來）
 │  ├─ not-found.tsx / error.tsx
 │  ├─ courses/               線上課程、prep-year-6、enrollment（建置中）
-│  ├─ placement/ concierge/ about/ faq/（建置中）
+│  ├─ about/                 關於我們（已完成）
+│  ├─ placement/ concierge/ faq/（建置中）
 │  └─ articles/ 與 articles/[slug]/（建置中，13 篇文章已會產生靜態頁）
 ├─ components/
 │  ├─ layout/                header（client）、footer
 │  ├─ shared/                CTABand、PageHero、SectionHeading、LineButton、WaveDivider、圖示
-│  └─ home/                  首頁各區塊
+│  ├─ home/                  首頁各區塊
+│  └─ about/                 關於我們各區塊
 └─ lib/
    ├─ site-config.ts         LINE 連結、主選單、社群連結（改選單只改這裡）
    └─ articles.ts            文章資料（之後改成 MDX）
@@ -70,13 +66,11 @@ src/
 
 ## 待辦（TODO）
 
-- [ ] 把 `src/assets/` 的佔位圖換成 Lovable 的真正圖片
-
-- [ ] 逐頁搬移：關於我們 → 常見問題 → 中小學插班 → 線上課程三頁 → 在地服務 → 文章
+- [ ] 逐頁搬移：~~關於我們~~ → 常見問題 → 中小學插班 → 線上課程三頁 → 在地服務 → 文章
 - [ ] 首頁數據（98%、500+、100+）確認有依據
 - [ ] 首頁家長評價換成真實評價
 - [ ] Footer 社群連結填入真實網址（`site-config.ts`）
 - [ ] 線上課程選單中尚未建立的課程頁
-- [ ] 8 個放在 Lovable CDN 的素材（課堂照片 7 張、founder-emu、kangaroo-main、koala-school、價目 PDF、hero 影片）要從 Lovable 預覽網站另外下載
+- [ ] Lovable CDN 上還沒下載的素材：hero 影片（hero-video.mp4）、phronesis-hero.png、koala-hero.png，原稿頁面目前都沒用到，可能不需要（課堂照片、founder-emu、kangaroo-main、koala-school、價目 PDF 已下載）
 - [ ] 文章改用 MDX、sitemap.ts、robots.ts、og:image、Squarespace 舊網址 301 轉址
 - [ ] GA4 與 LINE 按鈕點擊追蹤

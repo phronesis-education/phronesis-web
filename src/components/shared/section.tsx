@@ -62,13 +62,16 @@ export function LearnMoreLink({ href, label = "了解更多" }: { href: string; 
 export function WaveDivider({
   fill,
   className = "bg-background",
+  heightClass = "h-8 md:h-12",
 }: {
   fill: string;
   className?: string;
+  /** 波浪高度，預設 h-8 md:h-12 */
+  heightClass?: string;
 }) {
   return (
     <div className={className} aria-hidden="true">
-      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className="block h-8 w-full md:h-12">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className={`block w-full ${heightClass}`}>
         <path
           d="M0,44 C120,74 260,18 420,34 C580,50 700,78 860,66 C1020,54 1160,14 1300,28 C1360,34 1410,46 1440,54 L1440,90 L0,90 Z"
           fill={fill}
