@@ -37,17 +37,18 @@ src/
 │  ├─ globals.css            色票、動畫（從 Lovable 的 styles.css 搬來）
 │  ├─ not-found.tsx / error.tsx
 │  ├─ courses/               線上課程、prep-year-6、enrollment（建置中）
-│  ├─ about/                 關於我們（已完成）
-│  ├─ placement/ concierge/ faq/（建置中）
+│  ├─ about/ faq/            關於我們、常見問題（已完成）
+│  ├─ placement/ concierge/（建置中）
 │  └─ articles/ 與 articles/[slug]/（建置中，13 篇文章已會產生靜態頁）
 ├─ components/
 │  ├─ layout/                header（client）、footer
-│  ├─ shared/                CTABand、PageHero、SectionHeading、LineButton、WaveDivider、圖示
+│  ├─ shared/                CTABand、PageHero、SectionHeading、LineButton、WaveDivider、FAQItem、圖示
 │  ├─ home/                  首頁各區塊
 │  └─ about/                 關於我們各區塊
 └─ lib/
    ├─ site-config.ts         LINE 連結、主選單、社群連結（改選單只改這裡）
-   └─ articles.ts            文章資料（之後改成 MDX）
+   ├─ articles.ts            文章資料（之後改成 MDX）
+   └─ faq.ts                 常見問題頁的問答資料
 ```
 
 ## 從 Lovable 搬頁面的對照
@@ -66,7 +67,7 @@ src/
 
 ## 待辦（TODO）
 
-- [ ] 逐頁搬移：~~關於我們~~ → 常見問題 → 中小學插班 → 線上課程三頁 → 在地服務 → 文章
+- [ ] 逐頁搬移：~~關於我們~~ → ~~常見問題~~ → 中小學插班 → 線上課程三頁 → 在地服務 → 文章
 - [ ] 首頁數據（98%、500+、100+）確認有依據
 - [ ] 首頁家長評價換成真實評價
 - [ ] Footer 社群連結填入真實網址（`site-config.ts`）

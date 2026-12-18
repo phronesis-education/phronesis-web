@@ -11,6 +11,7 @@ export function PageHero({
   imageAlt,
   imageWidthClass = "w-44 lg:w-56",
   titleNowrap,
+  withCta = true,
 }: {
   label: string;
   title: string;
@@ -20,6 +21,8 @@ export function PageHero({
   imageAlt?: string;
   imageWidthClass?: string;
   titleNowrap?: boolean;
+  /** 是否顯示 LINE 按鈕，預設顯示 */
+  withCta?: boolean;
 }) {
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-background to-cream">
@@ -41,7 +44,7 @@ export function PageHero({
             {highlight ? <span className="text-coffee">{highlight}</span> : null}
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{description}</p>
-          <LineButton variant="coffee" className="mt-8" />
+          {withCta ? <LineButton variant="coffee" className="mt-8" /> : null}
         </div>
         {image ? (
           <div className="pointer-events-none mx-auto hidden select-none lg:block">

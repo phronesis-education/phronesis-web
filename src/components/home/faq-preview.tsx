@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { ChevronDown } from "lucide-react";
 import decorStarNew from "@/assets/decor/star-new.png";
+import { FAQItem } from "@/components/shared/faq-item";
 import { Eyebrow, LearnMoreLink, SectionTitle } from "@/components/shared/section";
 
 const QUESTIONS = [
@@ -42,15 +42,7 @@ export function FAQPreview() {
         </div>
         <div className="mt-10 space-y-4">
           {QUESTIONS.map((item) => (
-            <details key={item.q} className="group rounded-xl border border-border bg-card">
-              <summary className="flex cursor-pointer list-none items-center justify-between p-5 text-base font-medium text-foreground transition hover:bg-cream/50">
-                {item.q}
-                <ChevronDown className="h-5 w-5 shrink-0 text-coffee transition group-open:rotate-180" />
-              </summary>
-              <div className="border-t border-border px-5 pb-5 pt-4 text-sm leading-relaxed text-muted-foreground">
-                {item.a}
-              </div>
-            </details>
+            <FAQItem key={item.q} question={item.q} answer={item.a} />
           ))}
         </div>
         <div className="mt-8 text-center">
