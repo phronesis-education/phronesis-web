@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import heroIllustration from "@/assets/hero-station-final-cutout.png";
 import decorPlane from "@/assets/decor/paper-plane.png";
 import { LineButton } from "@/components/shared/line-button";
+import { DECOR } from "@/components/shared/section";
 
 const HIGHLIGHTS = ["澳洲師資一對一銜接", "入學與簽證協助", "24小時澳洲在地協助"];
 
@@ -44,17 +45,19 @@ function HeroIllustration() {
 export function Hero() {
   // 手機以簡潔清楚為主：不放插畫和紙飛機，也不撐滿整個畫面高
   return (
-    <section className="relative flex flex-col overflow-hidden bg-hero md:min-h-[calc(100dvh-77px)]">
-      <Image
-        src={decorPlane}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[2%] top-[5%] z-10 hidden h-auto -rotate-12 select-none opacity-90 md:block md:w-[179px] xl:left-[3%] xl:top-[6%] xl:w-[205px]"
-      />
+    <section className="relative isolate flex flex-col overflow-hidden bg-hero md:min-h-[calc(100dvh-77px)]">
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pb-24 pt-10 md:pb-32 md:pt-16">
         <div className="grid items-center gap-6 md:grid-cols-2 md:gap-4">
           <div>
-            <div className="mb-6 md:mb-8">
+            {/* 外框貼齊標籤寬度，紙飛機才能固定在標籤右側 */}
+            <div className="relative mb-6 inline-block md:mb-8">
+              {/* 紙飛機飛在標籤右上方，左欄夠寬（lg 以上）才顯示 */}
+              <Image
+                src={decorPlane}
+                alt=""
+                aria-hidden="true"
+                className={`${DECOR} -top-10 left-full ml-3 hidden w-[140px] -rotate-6 opacity-90 lg:block xl:w-[170px]`}
+              />
               <span className="inline-flex items-center gap-2.5 rounded-full border-2 border-caramel/50 bg-card px-5 py-2 shadow-sm">
                 <span className="h-2.5 w-2.5 rounded-full bg-caramel" />
                 <span className="text-sm font-bold tracking-wide text-coffee md:text-base">

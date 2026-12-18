@@ -1,20 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import decorEucalyptusNew from "@/assets/decor/eucalyptus-new.png";
-import { Eyebrow, LearnMoreLink, SectionTitle } from "@/components/shared/section";
+import { DECOR, Eyebrow, LearnMoreLink, SectionTitle } from "@/components/shared/section";
 import { articles } from "@/lib/articles";
 
 export function ArticlesPreview() {
   const featured = articles.slice(0, 4);
 
   return (
-    <section className="relative bg-[#F7F2E7] py-12 md:py-16">
+    <section className="relative isolate overflow-x-clip bg-[#F7F2E7] py-12 md:py-16">
       <div className="relative mx-auto max-w-4xl px-4">
+        {/* 尤加利葉固定在文章列表右外側，兩邊留白夠（xl 以上）才顯示 */}
         <Image
           src={decorEucalyptusNew}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-[-40px] hidden h-auto w-[154px] rotate-12 select-none lg:block xl:right-2 xl:w-[205px]"
+          className={`${DECOR} -top-10 left-full -ml-4 hidden w-[170px] rotate-12 xl:block`}
         />
         <div className="text-center">
           <Eyebrow>Articles</Eyebrow>

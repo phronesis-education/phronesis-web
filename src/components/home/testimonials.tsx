@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import decorPencil from "@/assets/decor/pencil.png";
-import { Eyebrow, SectionTitle } from "@/components/shared/section";
+import { DECOR, Eyebrow, SectionTitle } from "@/components/shared/section";
 
 /**
  * TODO（上線前必查）：目前是 Lovable 產生的示意評價，
@@ -54,17 +54,22 @@ export function Testimonials() {
   };
 
   return (
-    <section className="relative bg-[#F6EEE0] py-12 md:py-16">
-      <Image
-        src={decorPencil}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[17%] top-[2%] hidden h-auto w-[154px] select-none md:block lg:right-[19%] lg:w-[179px]"
-      />
+    <section className="relative isolate bg-[#F6EEE0] py-12 md:py-16">
       <div className="mx-auto max-w-7xl px-4">
         <div className="w-full text-center">
           <Eyebrow>Stories</Eyebrow>
-          <SectionTitle>他們都安心把孩子交給我們</SectionTitle>
+          <SectionTitle
+            decor={
+              <Image
+                src={decorPencil}
+                alt=""
+                aria-hidden="true"
+                className={`${DECOR} left-full top-1/2 ml-2 hidden w-[130px] -translate-y-1/2 lg:block`}
+              />
+            }
+          >
+            他們都安心把孩子交給我們
+          </SectionTitle>
         </div>
         <div
           ref={scrollRef}

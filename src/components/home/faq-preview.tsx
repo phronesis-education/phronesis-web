@@ -1,7 +1,7 @@
 import Image from "next/image";
 import decorStarNew from "@/assets/decor/star-new.png";
 import { FAQItem } from "@/components/shared/faq-item";
-import { Eyebrow, LearnMoreLink, SectionTitle } from "@/components/shared/section";
+import { DECOR, Eyebrow, LearnMoreLink, SectionTitle } from "@/components/shared/section";
 
 const QUESTIONS = [
   {
@@ -22,20 +22,29 @@ const QUESTIONS = [
   },
 ];
 
-const starClass = "pointer-events-none absolute h-auto select-none";
-
 export function FAQPreview() {
   return (
-    <section className="relative bg-[#F7F2E7] py-12 md:py-16">
-      <Image src={decorStarNew} alt="" aria-hidden="true" className={`${starClass} right-[8%] top-[6%] w-[154px]`} />
-      <Image
-        src={decorStarNew}
-        alt=""
-        aria-hidden="true"
-        className={`${starClass} right-[4%] top-[calc(6%+120px)] w-[92px]`}
-      />
-      <Image src={decorStarNew} alt="" aria-hidden="true" className={`${starClass} bottom-[14%] left-[8%] w-[154px]`} />
-      <div className="mx-auto max-w-3xl px-4">
+    <section className="relative isolate overflow-x-clip bg-[#F7F2E7] py-12 md:py-16">
+      <div className="relative mx-auto max-w-3xl px-4">
+        {/* 星星固定在問答卡片區的左右外側，兩邊留白夠（xl 以上）才顯示 */}
+        <Image
+          src={decorStarNew}
+          alt=""
+          aria-hidden="true"
+          className={`${DECOR} left-full top-0 ml-6 hidden w-[154px] xl:block`}
+        />
+        <Image
+          src={decorStarNew}
+          alt=""
+          aria-hidden="true"
+          className={`${DECOR} left-full top-[140px] ml-28 hidden w-[92px] xl:block`}
+        />
+        <Image
+          src={decorStarNew}
+          alt=""
+          aria-hidden="true"
+          className={`${DECOR} bottom-16 right-full mr-6 hidden w-[154px] xl:block`}
+        />
         <div className="text-center">
           <Eyebrow>FAQ</Eyebrow>
           <SectionTitle>家長最常問的問題</SectionTitle>

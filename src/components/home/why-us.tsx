@@ -2,7 +2,7 @@ import Image from "next/image";
 import { BookOpen, Check, GraduationCap, LifeBuoy, SlidersHorizontal, X } from "lucide-react";
 import decorCloudNew from "@/assets/decor/cloud-new.png";
 import decorStarNew from "@/assets/decor/star-new.png";
-import { Eyebrow, LearnMoreLink, SectionTitle } from "@/components/shared/section";
+import { DECOR, Eyebrow, LearnMoreLink, SectionTitle } from "@/components/shared/section";
 
 const ROWS = [
   {
@@ -54,23 +54,29 @@ function CrownIcon({ className }: { className?: string }) {
 
 export function WhyUs() {
   return (
-    <section className="relative bg-[#F7F2E7] py-12 md:py-16">
-      <Image
-        src={decorCloudNew}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-4 right-[4%] hidden h-auto w-[154px] select-none md:block lg:right-[5%]"
-      />
-      <Image
-        src={decorStarNew}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[26%] top-[64px] hidden h-auto w-[154px] select-none md:block lg:left-[27%]"
-      />
-      <div className="mx-auto max-w-6xl px-4">
+    <section className="relative isolate bg-[#F7F2E7] py-12 md:py-16">
+      <div className="relative mx-auto max-w-6xl px-4">
+        {/* 雲朵固定在內容區右上角，標題置中，右上角是空的 */}
+        <Image
+          src={decorCloudNew}
+          alt=""
+          aria-hidden="true"
+          className={`${DECOR} -top-10 right-4 hidden w-[154px] lg:block`}
+        />
         <div className="text-center">
           <Eyebrow>Why Us</Eyebrow>
-          <SectionTitle>為什麼選擇實聿？</SectionTitle>
+          <SectionTitle
+            decor={
+              <Image
+                src={decorStarNew}
+                alt=""
+                aria-hidden="true"
+                className={`${DECOR} right-full top-1/2 mr-2 hidden w-[120px] -translate-y-1/2 lg:block`}
+              />
+            }
+          >
+            為什麼選擇實聿？
+          </SectionTitle>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
             代辦那麼多，只有實聿是管你管到底的
           </p>

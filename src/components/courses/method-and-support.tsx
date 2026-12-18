@@ -76,8 +76,9 @@ function MethodBubble({
 
 /** 教學方式（對話泡泡）＋配套服務（聯絡簿） */
 export function MethodAndSupport() {
+  // overflow-x-clip：筆記本旁的鉛筆在卡片外側，避免窄螢幕出現左右捲軸
   return (
-    <section className="bg-cream py-16 md:py-24">
+    <section className="overflow-x-clip bg-cream py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4">
         <SectionHeading
           label="教學方式"

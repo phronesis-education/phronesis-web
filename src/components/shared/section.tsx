@@ -12,17 +12,34 @@ export function Eyebrow({ children }: { children: string }) {
   );
 }
 
-/** 板塊大標：咖啡色字 + 焦糖色螢光筆底線 */
-export function SectionTitle({ children }: { children: string }) {
+/**
+ * 板塊大標：咖啡色字 + 焦糖色螢光筆底線。
+ * decor 是掛在標題文字旁的裝飾圖，用 right-full／left-full 定位在文字外側，
+ * 會跟著標題走，不會疊到字上。
+ */
+export function SectionTitle({
+  children,
+  decor,
+}: {
+  children: string;
+  decor?: React.ReactNode;
+}) {
   return (
     <h2 className="mt-3 text-3xl font-bold text-[#8F5B30] md:text-4xl">
       <span className="relative inline-block">
+        {decor}
         <span className="relative z-10 text-[#8F5B30]">{children}</span>
         <span className="absolute bottom-0.5 left-0 -z-0 h-3 w-full bg-caramel/25 md:bottom-1 md:h-3.5" />
       </span>
     </h2>
   );
 }
+
+/**
+ * 裝飾圖共用樣式：不能點、不能選取，放在內容後面。
+ * 搭配 section 的 isolate，-z-10 只會退到文字後面，不會被區塊底色蓋掉。
+ */
+export const DECOR = "pointer-events-none absolute -z-10 h-auto select-none";
 
 /** 內頁章節標題列：Eyebrow + 大標 + 說明 */
 export function SectionHeading({

@@ -122,7 +122,7 @@ export function ServiceNotebook() {
             />
           ))}
         </div>
-        <div className="relative flex flex-col gap-3">
+        <div className="relative z-10 flex flex-col gap-3">
           {SERVICES.map((s, i) => (
             <ServiceEntry
               key={s.title}
@@ -144,7 +144,7 @@ export function ServiceNotebook() {
           src={decorPencil}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute -right-10 top-10 hidden h-28 w-28 rotate-12 object-contain lg:block"
+          className="pointer-events-none absolute -right-20 top-10 hidden h-28 w-28 rotate-12 object-contain lg:block"
         />
       </div>
     </div>
