@@ -3,10 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { LineButton } from "@/components/shared/line-button";
-import { COURSE_SUBMENU, NAV_ITEMS } from "@/lib/site-config";
+import { COURSE_SUBMENU, NAV_ITEMS, type NavItem } from "@/lib/site-config";
 
 const dropdownLink =
   "block px-5 py-2.5 text-sm text-muted-foreground transition hover:bg-cream hover:text-coffee";
@@ -47,6 +48,166 @@ function CoursesDropdown() {
       <Link href="/courses/enrollment" className={dropdownLink}>
         報名方式及收費
       </Link>
+    </div>
+  );
+}
+
+const mobileSubLink =
+  "block rounded-lg px-4 py-2.5 text-sm text-muted-foreground transition hover:bg-cream hover:text-coffee";
+
+/** 手機選單裡一個有子選單的項目：點標題展開或收合，同時只會展開一個 */
+function MobileGroup({
+  item,
+  active,
+  open,
+  onToggle,
+  onNavigate,
+}: {
+  item: Exclude<NavItem, { kind: "link" }>;
+  active: boolean;
+  open: boolean;
+  onToggle: () => void;
+  onNavigate: () => void;
+}) {
+  return (
+    <li>
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        className={`flex w-full items-center justify-between px-4 py-3.5 text-base ${navClass(active)}`}
+      >
+        {item.label}
+        <ChevronDown
+          size={18}
+          aria-hidden
+          className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      {open ? (
+        <div className="pb-2 pl-3">
+          {item.kind === "courses" ? (
+            <>
+              <Link href="/courses" onClick={onNavigate} className={mobileSubLink}>
+                課程總覽
+              </Link>
+              {COURSE_SUBMENU.map((section) => (
+                <div key={section.label} className="mt-1">
+                  <p className="px-4 pb-1 pt-2 text-xs font-semibold tracking-wide text-coffee/70">
+                    {section.label}
+                  </p>
+                  {section.items.map((sub) => (
+                    <Link key={sub.label} href={sub.href} onClick={onNavigate} className={mobileSubLink}>
+                      {sub.label}
+                    </Link>
+                  ))}
+                </div>
+              ))}
+              <Link href="/courses/enrollment" onClick={onNavigate} className={`mt-1 ${mobileSubLink}`}>
+                報名方式及收費
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link href={item.href} onClick={onNavigate} className={mobileSubLink}>
+                {item.label}總覽
+              </Link>
+              {item.items.map((sub) => (
+                <Link key={sub.label} href={sub.href} onClick={onNavigate} className={mobileSubLink}>
+                  {sub.label}
+                </Link>
+              ))}
+            </>
+          )}
+        </div>
+      ) : null}
+    </li>
+  );
+}
+
+/** 手機選單：右上角三條線按鈕，點開後從 Header 下方展開 */
+function MobileMenu() {
+  const [open, setOpen] = useState(false);
+  // 目前展開的子選單，一次只開一個；null 代表全部收起
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const isActive = useIsActive();
+  const close = () => {
+    setOpen(false);
+    setOpenGroup(null);
+  };
+
+  // 選單打開時：按 Esc 關閉，背景頁面不跟著捲動
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        setOpenGroup(null);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <div className="md:hidden">
+      <button
+        type="button"
+        onClick={() => (open ? close() : setOpen(true))}
+        aria-expanded={open}
+        aria-controls="mobile-menu"
+        aria-label={open ? "關閉選單" : "開啟選單"}
+        className="flex h-10 w-10 items-center justify-center rounded-full text-coffee transition hover:bg-cream"
+      >
+        {open ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
+      </button>
+
+      {open ? (
+        <>
+          {/* 點選單外的半透明遮罩也能關閉。Header 有 backdrop-blur，fixed 會以 Header 為準，所以用 absolute 從 Header 底部往下蓋滿一個畫面高 */}
+          <div
+            className="absolute inset-x-0 top-full h-dvh bg-coffee-dark/20"
+            onClick={close}
+            aria-hidden
+          />
+          <nav
+            id="mobile-menu"
+            aria-label="主選單"
+            className="absolute inset-x-0 top-full max-h-[calc(100dvh-77px)] overflow-y-auto border-b border-border bg-background shadow-lg shadow-coffee/10"
+          >
+            <ul className="divide-y divide-border px-2 py-2">
+              {NAV_ITEMS.map((item) =>
+                item.kind === "link" ? (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      onClick={close}
+                      className={`block px-4 py-3.5 text-base ${navClass(isActive(item.href))}`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ) : (
+                  <MobileGroup
+                    key={item.label}
+                    item={item}
+                    active={isActive(item.href)}
+                    open={openGroup === item.label}
+                    onToggle={() =>
+                      setOpenGroup((current) => (current === item.label ? null : item.label))
+                    }
+                    onNavigate={close}
+                  />
+                ),
+              )}
+            </ul>
+          </nav>
+        </>
+      ) : null}
     </div>
   );
 }
@@ -102,26 +263,17 @@ export function Header() {
           )}
         </nav>
 
-        <LineButton
-          variant="text"
-          className="inline-flex items-center gap-2 rounded-full bg-coffee px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-coffee/90"
-        >
-          即刻諮詢
-        </LineButton>
+        <div className="flex items-center gap-2">
+          <LineButton
+            variant="text"
+            className="inline-flex items-center gap-2 rounded-full bg-coffee px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-coffee/90"
+          >
+            即刻諮詢
+          </LineButton>
+          <MobileMenu />
+        </div>
       </div>
 
-      {/* 手機選單：橫向捲動 */}
-      <nav className="no-scrollbar flex items-center gap-6 overflow-x-auto border-t border-border px-4 py-2.5 text-sm font-medium md:hidden">
-        {NAV_ITEMS.map((item) => (
-          <Link
-            key={item.label}
-            href={item.href}
-            className={`shrink-0 ${navClass(isActive(item.href))}`}
-          >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
     </header>
   );
 }

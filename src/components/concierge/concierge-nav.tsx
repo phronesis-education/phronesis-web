@@ -16,7 +16,8 @@ function useActiveSection() {
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (visible[0]) setActive(visible[0].target.id);
       },
-      { rootMargin: "-120px 0px -60% 0px", threshold: 0 },
+      // 上緣扣掉 Header（約 77px）加手機膠囊導覽（約 58px），只算畫面上真的看得到的部分
+      { rootMargin: "-140px 0px -60% 0px", threshold: 0 },
     );
     CONCIERGE_SECTIONS.forEach((s) => {
       const el = document.getElementById(s.id);
@@ -33,7 +34,7 @@ function scrollToSection(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 }
 
-/** 手機版：吸附在 Header 下方的膠囊導覽 */
+/** 手機版：吸附在 Header（約 77px）下方的膠囊導覽 */
 export function ConciergeMobileNav() {
   const active = useActiveSection();
   return (

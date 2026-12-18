@@ -14,7 +14,10 @@ import {
 } from "lucide-react";
 import { LineButton } from "@/components/shared/line-button";
 
-/** 區塊錨點的停留位置：手機要避開 Header＋膠囊導覽，桌機只要避開 Header */
+/**
+ * 區塊錨點的停留位置，要避開上方黏住的東西：
+ * 手機與平板 Header 77px＋膠囊導覽 58px；桌機只有 Header 77px
+ */
 const ANCHOR = "scroll-mt-36 lg:scroll-mt-28";
 
 const TIMELINE = [

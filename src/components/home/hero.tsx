@@ -9,13 +9,13 @@ const HIGHLIGHTS = ["澳洲師資一對一銜接", "入學與簽證協助", "24�
 
 function HeroIllustration() {
   return (
-    <div className="relative mx-auto w-full max-w-md md:max-w-none">
+    <div className="relative w-full">
       <Image
         src={heroIllustration}
         alt="袋熊與鴯鶓在福林德街車站前打招呼的插畫"
         priority
-        sizes="(min-width: 768px) 50vw, 100vw"
-        className="h-auto max-h-[24vh] w-full object-contain md:max-h-[56vh]"
+        sizes="50vw"
+        className="h-auto max-h-[56vh] w-full object-contain"
       />
       <div
         className="animate-speech-left absolute left-[8%] top-[38%] rounded-2xl border border-coffee/35 bg-card px-3 py-2 text-xs font-semibold text-coffee shadow-sm sm:px-4 sm:py-2.5 sm:text-sm"
@@ -42,17 +42,18 @@ function HeroIllustration() {
 }
 
 export function Hero() {
+  // 手機以簡潔清楚為主：不放插畫和紙飛機，也不撐滿整個畫面高
   return (
-    <section className="relative flex min-h-[calc(100dvh-118px)] flex-col overflow-hidden bg-hero md:min-h-[calc(100dvh-77px)]">
+    <section className="relative flex flex-col overflow-hidden bg-hero md:min-h-[calc(100dvh-77px)]">
       <Image
         src={decorPlane}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute left-[2%] top-[5%] z-10 h-auto w-[154px] -rotate-12 select-none opacity-90 md:w-[179px] xl:left-[3%] xl:top-[6%] xl:w-[205px]"
+        className="pointer-events-none absolute left-[2%] top-[5%] z-10 hidden h-auto -rotate-12 select-none opacity-90 md:block md:w-[179px] xl:left-[3%] xl:top-[6%] xl:w-[205px]"
       />
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pb-14 pt-4 md:pb-32 md:pt-16">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pb-24 pt-10 md:pb-32 md:pt-16">
         <div className="grid items-center gap-6 md:grid-cols-2 md:gap-4">
-          <div className="order-2 md:order-1">
+          <div>
             <div className="mb-6 md:mb-8">
               <span className="inline-flex items-center gap-2.5 rounded-full border-2 border-caramel/50 bg-card px-5 py-2 shadow-sm">
                 <span className="h-2.5 w-2.5 rounded-full bg-caramel" />
@@ -91,7 +92,7 @@ export function Hero() {
               ))}
             </div>
           </div>
-          <div className="order-1 md:order-2">
+          <div className="hidden md:block">
             <HeroIllustration />
           </div>
         </div>
