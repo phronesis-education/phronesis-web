@@ -5,7 +5,7 @@
 
 export const SITE_NAME = "實聿國際教育 Phronesis Education";
 export const SITE_URL = "https://www.phronesis-education.com";
-export const LINE_URL = "https://line.me/R/ti/p/@australia-edu";
+export const LINE_URL = "https://line.me/R/ti/p/@259spiqw";
 
 export type NavLink = { label: string; href: string };
 export type NavGroup = { label: string; items: readonly NavLink[] };
@@ -66,10 +66,11 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { label: "常見問題", href: "/faq", kind: "link" },
 ];
 
-/** Footer 社群連結。TODO: 填入實聿的 Instagram／Facebook／Threads 網址 */
-export const SOCIAL_LINKS = {
+/** Footer 社群連結。值是 null 的項目，Footer 不會顯示圖示 */
+export const SOCIAL_LINKS: Record<"line" | "instagram" | "facebook" | "threads", string | null> = {
   line: LINE_URL,
-  instagram: "#",
-  facebook: "#",
-  threads: "#",
-} as const;
+  instagram: "https://www.instagram.com/phronesis_education/",
+  // TODO: 填入實聿的 Facebook 粉專網址，填好後 Footer 就會出現 Facebook 圖示
+  facebook: null,
+  threads: "https://www.threads.com/@phronesis_education",
+};

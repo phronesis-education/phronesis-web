@@ -75,7 +75,7 @@ src/
 - [x] 逐頁搬移：~~關於我們~~ → ~~常見問題~~ → ~~中小學插班~~ → 線上課程三頁（~~總覽~~、~~Prep ~ Year 6~~、~~報名~~） → ~~在地服務~~ → ~~文章~~
 - [ ] 首頁數據（98%、500+、100+）確認有依據
 - [ ] 首頁家長評價換成真實評價
-- [ ] Footer 社群連結填入真實網址（`site-config.ts`）
+- [ ] Footer 的 Facebook 粉專網址（`site-config.ts`，目前不顯示 Facebook 圖示）
 - [ ] 線上課程選單中的 8 個建置中課程頁補上內容
 - [ ] 中小學插班選單中的 3 個建置中頁面補上內容
 - [ ] Lovable CDN 上還沒下載的素材：hero 影片（hero-video.mp4）、phronesis-hero.png、koala-hero.png，原稿頁面目前都沒用到，可能不需要（課堂照片、founder-emu、kangaroo-main、koala-school、價目 PDF 已下載）

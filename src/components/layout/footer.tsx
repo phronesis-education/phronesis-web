@@ -7,7 +7,7 @@ const SOCIAL_ITEMS = [
   { label: "Instagram", href: SOCIAL_LINKS.instagram, Icon: InstagramIcon },
   { label: "Facebook", href: SOCIAL_LINKS.facebook, Icon: FacebookIcon },
   { label: "Threads", href: SOCIAL_LINKS.threads, Icon: ThreadsIcon },
-];
+].flatMap((item) => (item.href ? [{ ...item, href: item.href }] : [])); // 還沒有網址的不顯示
 
 /** 年份在 build 時決定並快取（Cache Components 不允許在一般 Server Component 直接讀取現在時間） */
 async function CopyrightYear() {
