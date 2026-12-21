@@ -1,43 +1,31 @@
-import {
-  BadgeCheck,
-  CalendarCheck,
-  GraduationCap,
-  Heart,
-  Home,
-  Landmark,
-  MapPinned,
-  Plane,
-  Sparkles,
-  Tag,
-  X,
-  type LucideIcon,
-} from "lucide-react";
+import Image, { type StaticImageData } from "next/image";
+import { ChevronDown, Landmark, Sparkles } from "lucide-react";
+import decorBook from "@/assets/decor/book.png";
+import decorPlane from "@/assets/decor/paper-plane.png";
+import decorPencil from "@/assets/decor/pencil.png";
+import decorStar from "@/assets/decor/star-new.png";
+import decorTram from "@/assets/decor/tram.png";
 import { LineButton } from "@/components/shared/line-button";
-
-/**
- * 區塊錨點的停留位置，要避開上方黏住的東西：
- * 手機與平板 Header 77px＋膠囊導覽 58px；桌機只有 Header 77px
- */
-const ANCHOR = "scroll-mt-36 lg:scroll-mt-28";
+import { SectionHeading } from "@/components/shared/section";
 
 const TIMELINE = [
   {
-    icon: Plane,
+    illustration: decorPlane,
     stage: "落地第一週",
     desc: "住宿媒合、銀行開戶、協助手機門號與網路開通，讓生活基礎一次到位。",
   },
   {
-    icon: CalendarCheck,
+    illustration: decorBook,
     stage: "開學第一天",
     desc: "開學當天全程陪同、認識班導、協助申請學校課後班、制服購買與訂購午餐。",
   },
   {
-    icon: GraduationCap,
+    illustration: decorBook,
     stage: "開學之後",
     desc: "學校聯繫全由我們代為處理，包含請假、遲到、學生表現溝通與信件代讀代回。",
   },
   {
-    icon: Heart,
+    illustration: decorTram,
     stage: "日常每一天",
     desc: "生活大小事隨時問、緊急事件即時協助、生病陪同就醫、協助預約家庭醫師。",
   },
@@ -127,186 +115,264 @@ const NOTES = [
   "服務內容可依家庭實際需求彈性組合，加 LINE 告訴我們抵澳時間與孩子狀況，顧問會提供專屬方案與報價。",
 ];
 
-/** 區塊標題：左側圖示方塊＋大標 */
-function IconHeading({ icon: Icon, children }: { icon: LucideIcon; children: string }) {
+/**
+ * 區塊外框：全寬底色交替，id 可以當錨點直接連到該區塊，例如 /concierge#living。
+ * scroll-mt-28 讓錨點停在黏住的 Header 下方。
+ */
+function Section({
+  id,
+  tone,
+  decor,
+  children,
+}: {
+  id: string;
+  tone: "cream" | "background";
+  /** 桌機版右上角的裝飾插圖 */
+  decor?: StaticImageData;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="flex items-center gap-3">
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cream text-coffee">
-        <Icon size={22} aria-hidden />
+    <section
+      id={id}
+      className={`scroll-mt-28 py-16 md:py-24 ${tone === "cream" ? "bg-cream" : "bg-background"}`}
+    >
+      <div className="relative mx-auto max-w-6xl px-4">
+        {decor ? (
+          <Image
+            src={decor}
+            alt=""
+            aria-hidden
+            sizes="96px"
+            className="pointer-events-none absolute right-0 top-0 hidden h-24 w-24 select-none object-contain opacity-70 lg:block"
+          />
+        ) : null}
+        {children}
       </div>
-      <h2 className="text-3xl font-bold text-foreground md:text-4xl">{children}</h2>
-    </div>
+    </section>
   );
 }
 
-function ServiceCard({ name, desc }: { name: string; desc: string }) {
+/** 點開看說明的服務清單：同一組（name 相同）一次只會展開一項，用原生 <details>，不需要 client JS */
+function ServiceCards({ group, items }: { group: string; items: { name: string; desc: string }[] }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 transition hover:border-coffee/40 hover:shadow-lg hover:shadow-coffee/5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-lg font-bold text-foreground">{name}</h3>
-        <span className="text-xs font-semibold text-coffee">學員加購特惠</span>
+    <>
+      <p className="mt-4 text-center text-sm text-muted-foreground">點選服務項目，了解詳細內容。</p>
+      <div className="mt-10 grid items-start gap-4 md:grid-cols-2">
+        {items.map((item, index) => (
+          <details
+            key={item.name}
+            name={group}
+            className={`service-acc group overflow-hidden rounded-2xl border border-border bg-card transition-colors open:border-coffee/40 ${
+              items.length % 2 !== 0 && index === items.length - 1 ? "md:col-span-2" : ""
+            }`}
+          >
+            <summary className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl p-6 text-coffee focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-coffee">
+              <span className="flex min-w-0 items-center gap-4">
+                <span
+                  aria-hidden="true"
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-cream text-sm font-bold"
+                >
+                  {index + 1}
+                </span>
+                <h3 className="text-base font-bold">{item.name}</h3>
+              </span>
+              <ChevronDown
+                aria-hidden
+                className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
+              />
+            </summary>
+            <p className="px-6 pb-6 text-sm leading-7 text-muted-foreground md:pl-18">{item.desc}</p>
+          </details>
+        ))}
       </div>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{desc}</p>
-    </div>
+    </>
   );
 }
 
 /** 一、落地管家 */
 export function ButlerSection() {
   return (
-    <section id="butler" className={ANCHOR}>
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-caramel/25 px-4 py-1.5 text-sm font-bold text-coffee-dark">
-        <Sparkles size={15} aria-hidden />
-        實聿獨家服務
-      </span>
-      <h2 className="mt-5 text-3xl font-bold text-foreground md:text-4xl">
-        落地管家，就是你在墨爾本的那個「本地家人」
-      </h2>
-      <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-        從下飛機到適應校園生活的每一步，都有一位熟悉墨爾本的專屬顧問在身邊。服務可依抵澳時間與家庭需求彈性安排。
+    <Section id="butler" tone="cream">
+      <div className="mb-5 text-center">
+        <span className="inline-flex items-center gap-2 rounded-full border border-coffee/20 bg-card px-4 py-1.5 text-sm font-semibold text-coffee">
+          <Sparkles size={15} aria-hidden />
+          實聿獨家服務
+        </span>
+      </div>
+      <SectionHeading
+        label="落地管家"
+        title="抵澳後的大小事，交給在地家人"
+        description="落地管家，就是你在墨爾本的那個「本地家人」。從下飛機到適應校園生活的每一步，都有一位熟悉墨爾本的專屬顧問在身邊。"
+      />
+      <p className="mt-4 text-center text-sm leading-7 text-muted-foreground">
+        服務可依抵澳時間與家庭需求彈性安排。
       </p>
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2">
-        {TIMELINE.map((item) => (
-          <div key={item.stage} className="rounded-2xl border border-border bg-card p-6">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cream text-coffee">
-              <item.icon size={22} aria-hidden />
+      <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {TIMELINE.map((item, index) => (
+          <li key={item.stage} className="rounded-2xl border border-border bg-card p-6">
+            <div className="mb-5 flex items-center justify-between">
+              <Image
+                src={item.illustration}
+                alt=""
+                aria-hidden
+                sizes="72px"
+                className="h-18 w-18 object-contain"
+              />
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-cream text-sm font-bold text-coffee">
+                {index + 1}
+              </span>
             </div>
-            <h3 className="mt-4 text-lg font-bold text-foreground">{item.stage}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
-          </div>
+            <h3 className="text-xl font-bold text-coffee">{item.stage}</h3>
+            <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.desc}</p>
+          </li>
         ))}
-      </div>
+      </ol>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-cream p-6">
+      <div className="mx-auto mt-12 flex max-w-5xl flex-col items-center justify-between gap-5 rounded-3xl border border-coffee/15 bg-background px-6 py-7 text-center md:flex-row md:px-8 md:text-left">
         <div>
-          <p className="text-sm font-bold text-coffee">學員專屬方案</p>
-          <p className="mt-1 text-sm text-muted-foreground">依家庭需求安排服務，請向顧問索取專屬報價。</p>
+          <p className="font-bold text-coffee">學員專屬方案</p>
+          <p className="mt-2 text-sm leading-7 text-muted-foreground">
+            依家庭需求安排服務，請向顧問索取專屬報價。
+          </p>
         </div>
-        <LineButton variant="coffee" size="sm">
+        <LineButton variant="coffee" size="sm" className="shrink-0">
           加 LINE 諮詢落地管家方案
         </LineButton>
       </div>
 
-      <h3 className="mt-14 text-2xl font-bold text-foreground">一般代辦與實聿落地管家的差別</h3>
-      <div className="mt-6 space-y-3">
+      <h3 className="mt-16 text-center text-xl font-bold text-coffee md:text-2xl">
+        一般代辦與實聿落地管家的差別
+      </h3>
+      <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-card">
+        <div className="hidden grid-cols-[180px_1fr_1fr] gap-6 border-b border-border bg-cream px-8 py-5 md:grid">
+          <span className="font-semibold text-coffee">服務項目</span>
+          <span className="font-semibold text-muted-foreground">一般代辦</span>
+          <span className="font-bold text-coffee">實聿落地管家</span>
+        </div>
         {COMPARE.map((row) => (
           <div
             key={row.topic}
-            className="grid gap-3 rounded-2xl border border-border bg-card p-5 md:grid-cols-[160px_1fr_1fr] md:items-center"
+            className="grid gap-4 border-b border-border/70 p-6 last:border-b-0 md:grid-cols-[180px_1fr_1fr] md:gap-6 md:px-8"
           >
-            <p className="font-bold text-foreground">{row.topic}</p>
-            <div className="flex items-start gap-2 rounded-xl bg-muted/50 p-3 text-sm text-muted-foreground">
-              <X size={16} className="mt-0.5 shrink-0" aria-hidden />
-              <span>{row.other}</span>
-            </div>
-            <div className="flex items-start gap-2 rounded-xl bg-cream p-3 text-sm text-coffee">
-              <BadgeCheck size={16} className="mt-0.5 shrink-0" aria-hidden />
-              <span>{row.ours}</span>
-            </div>
+            <h4 className="font-bold text-foreground">{row.topic}</h4>
+            <p className="text-sm leading-7 text-muted-foreground">
+              <span className="mb-1 block text-xs font-semibold md:hidden">一般代辦</span>
+              {row.other}
+            </p>
+            <p className="text-sm leading-7 text-coffee">
+              <span className="mb-1 block text-xs font-bold md:hidden">實聿落地管家</span>
+              {row.ours}
+            </p>
           </div>
         ))}
       </div>
-    </section>
+    </Section>
   );
 }
 
 /** 二、學業與升學輔導 */
 export function AcademicSection() {
   return (
-    <section id="academic" className={ANCHOR}>
-      <IconHeading icon={GraduationCap}>學業與升學輔導</IconHeading>
-      <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-        語言不通也不用怕。從看校、親師會到選科與實習，孩子在澳洲學校體制內的每個關卡，都有人幫您翻譯與規劃。
-      </p>
-      <div className="mt-8 grid gap-5 md:grid-cols-2">
-        {ACADEMIC.map((item) => (
-          <ServiceCard key={item.name} {...item} />
-        ))}
-      </div>
-    </section>
+    <Section id="academic" tone="background" decor={decorBook}>
+      <SectionHeading
+        label="陪伴學習"
+        title="學業與升學輔導"
+        description="語言不通也不用怕。從看校、親師會到選科與實習，孩子在澳洲學校體制內的每個關卡，都有人幫您翻譯與規劃。"
+      />
+      <ServiceCards group="academic-services" items={ACADEMIC} />
+    </Section>
   );
 }
 
 /** 三、生活安頓與媒合 */
 export function LivingSection() {
   return (
-    <section id="living" className={ANCHOR}>
-      <IconHeading icon={Home}>生活安頓與媒合</IconHeading>
-      <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-        住哪裡、上什麼才藝班、生活疑難去哪問，這些瑣碎又費神的事，交給熟門熟路的在地顧問。
-      </p>
-      <div className="mt-8 grid gap-5 md:grid-cols-2">
-        {LIVING.map((item) => (
-          <ServiceCard key={item.name} {...item} />
-        ))}
-      </div>
-    </section>
+    <Section id="living" tone="cream" decor={decorPencil}>
+      <SectionHeading
+        label="陪伴生活"
+        title="生活安頓與媒合"
+        description="住哪裡、上什麼才藝班、生活疑難去哪問，這些瑣碎又費神的事，交給熟門熟路的在地顧問。"
+      />
+      <ServiceCards group="living-services" items={LIVING} />
+    </Section>
   );
 }
 
 /** 四、官方城市導覽 */
 export function CityTourSection() {
   return (
-    <section id="citytour" className={ANCHOR}>
-      <IconHeading icon={MapPinned}>官方城市導覽</IconHeading>
-      <div className="mt-8 overflow-hidden rounded-3xl border border-border bg-card">
-        <div className="border-b border-border bg-cream px-8 py-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h3 className="text-2xl font-bold text-coffee">墨爾本市區深度導覽</h3>
-            <span className="text-sm font-semibold text-coffee">依需求自由選配</span>
+    <Section id="citytour" tone="background">
+      <SectionHeading label="陪伴探索" title="官方城市導覽" />
+      <div className="mt-12 grid items-center gap-8 rounded-[2rem] border border-border bg-card p-6 md:grid-cols-[180px_minmax(0,1fr)] md:p-10">
+        <div className="mx-auto text-center">
+          <Image
+            src={decorTram}
+            alt=""
+            aria-hidden
+            sizes="160px"
+            className="mx-auto h-32 w-32 object-contain md:h-40 md:w-40"
+          />
+          <span className="mt-3 inline-block rounded-full bg-cream px-4 py-2 text-xs font-medium text-coffee">
+            依需求自由選配
+          </span>
+        </div>
+        <div>
+          <h3 className="mb-5 text-2xl font-bold text-coffee">墨爾本市區深度導覽</h3>
+          <div className="space-y-5 text-muted-foreground">
+            <p className="leading-relaxed">
+              由具墨爾本官方城市大使身份的顧問實體陪同 90 分鐘，帶您與孩子走一趟市區核心步行圈。
+            </p>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {CITY_TOUR_POINTS.map((t) => (
+                <li key={t} className="flex items-start gap-2 text-sm">
+                  <Landmark size={16} className="mt-0.5 shrink-0 text-coffee" aria-hidden />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-sm leading-relaxed">
+              導覽後提供路線圖與收藏清單，包含免費活動、常去地點與交通備忘。服務費不含交通票券與個人消費。
+            </p>
           </div>
         </div>
-        <div className="space-y-4 px-8 py-7 text-muted-foreground">
-          <p className="leading-relaxed">
-            由具墨爾本官方城市大使身份的顧問實體陪同 90 分鐘，帶您與孩子走一趟市區核心步行圈。
-          </p>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {CITY_TOUR_POINTS.map((t) => (
-              <li key={t} className="flex items-start gap-2 text-sm">
-                <Landmark size={16} className="mt-0.5 shrink-0 text-coffee" aria-hidden />
-                <span>{t}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="text-sm leading-relaxed">
-            導覽後提供路線圖與收藏清單，包含免費活動、常去地點與交通備忘。服務費不含交通票券與個人消費。
-          </p>
-        </div>
       </div>
-    </section>
+    </Section>
   );
 }
 
 /** 五、學員特惠與諮詢 */
 export function DiscountSection() {
   return (
-    <section id="discount" className={ANCHOR}>
-      <IconHeading icon={Tag}>學員特惠與諮詢</IconHeading>
-      <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-        已報名實聿課程或插班服務的家庭，可依需求加購在地服務並享學員專屬優惠。
-      </p>
-      <div className="mt-8 grid gap-5 sm:grid-cols-3">
-        {BENEFITS.map((benefit) => (
-          <div
-            key={benefit.title}
-            className="rounded-2xl border-2 border-dashed border-coffee/30 bg-cream p-7 text-center"
-          >
-            <h3 className="text-lg font-bold text-coffee">{benefit.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{benefit.description}</p>
-          </div>
-        ))}
+    <Section id="discount" tone="cream" decor={decorStar}>
+      <SectionHeading
+        label="專屬您的安排"
+        title="學員特惠與諮詢"
+        description="已報名實聿課程或插班服務的家庭，可依需求加購在地服務並享學員專屬優惠。"
+      />
+      <div className="mt-12 overflow-hidden rounded-3xl border border-border bg-card">
+        <div className="grid gap-8 p-7 md:grid-cols-3 md:p-10">
+          {BENEFITS.map((benefit) => (
+            <div key={benefit.title}>
+              <h3 className="text-lg font-bold text-coffee">{benefit.title}</h3>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">{benefit.description}</p>
+            </div>
+          ))}
+        </div>
+        <div className="border-t border-border bg-background p-7 md:p-10">
+          <h3 className="font-bold text-coffee">服務與優惠須知</h3>
+          <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-muted-foreground">
+            {NOTES.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <div className="mt-8 space-y-3">
-        {NOTES.map((n) => (
-          <p key={n} className="rounded-xl bg-muted/40 px-5 py-4 text-sm leading-relaxed text-muted-foreground">
-            {n}
-          </p>
-        ))}
+      <div className="mt-8 text-center">
+        <LineButton variant="coffee" size="sm">
+          加 LINE 索取學員專屬方案
+        </LineButton>
       </div>
-      <LineButton variant="coffee" size="sm" className="mt-8">
-        加 LINE 索取學員專屬方案
-      </LineButton>
-    </section>
+    </Section>
   );
 }

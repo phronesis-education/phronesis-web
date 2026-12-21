@@ -265,3 +265,20 @@
 .about-acc[open] > summary .acc-plus {
   transform: rotate(45deg);
 }
+
+/* 在地服務頁的服務清單：展開收合的高度動畫，不支援的瀏覽器（例如 Safari）會直接展開 */
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .service-acc {
+      interpolate-size: allow-keywords;
+    }
+    .service-acc::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height 0.2s ease-out, content-visibility 0.2s allow-discrete;
+    }
+    .service-acc[open]::details-content {
+      height: auto;
+    }
+  }
+}

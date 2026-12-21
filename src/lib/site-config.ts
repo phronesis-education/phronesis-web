@@ -43,15 +43,6 @@ export const PLACEMENT_SUBMENU: readonly NavLink[] = [
   { label: "短期微留學體驗", href: "/placement/short-term" },
 ];
 
-/** 澳洲在地服務下拉：同一頁的五個錨點 */
-export const CONCIERGE_SUBMENU: readonly NavLink[] = [
-  { label: "落地管家", href: "/concierge#butler" },
-  { label: "學業與升學輔導", href: "/concierge#academic" },
-  { label: "生活安頓與媒合", href: "/concierge#living" },
-  { label: "官方城市導覽", href: "/concierge#citytour" },
-  { label: "學員特惠與諮詢", href: "/concierge#discount" },
-];
-
 export type NavItem =
   | { label: string; href: string; kind: "link" }
   | { label: string; href: string; kind: "courses" }
@@ -60,7 +51,7 @@ export type NavItem =
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: "線上課程", href: "/courses", kind: "courses" },
   { label: "中小學插班", href: "/placement", kind: "list", items: PLACEMENT_SUBMENU },
-  { label: "澳洲在地服務", href: "/concierge", kind: "list", items: CONCIERGE_SUBMENU },
+  { label: "澳洲在地服務", href: "/concierge", kind: "link" },
   { label: "澳洲升學全攻略", href: "/articles", kind: "link" },
   { label: "關於我們", href: "/about", kind: "link" },
   { label: "常見問題", href: "/faq", kind: "link" },

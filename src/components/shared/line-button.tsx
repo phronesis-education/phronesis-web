@@ -20,7 +20,7 @@ const SIZES: Record<Size, string> = {
 
 /**
  * 所有「加 LINE」按鈕都用這個元件，之後要加 GA4 點擊追蹤只要改這裡。
- * variant="text" 不帶按鈕外觀，樣式完全由 className 決定（例如側邊目錄裡的文字連結）。
+ * variant="text" 不帶按鈕外觀，樣式完全由 className 決定（例如 Header 的「即刻諮詢」）。
  */
 export function LineButton({
   children = "加 LINE 好友，免費諮詢",

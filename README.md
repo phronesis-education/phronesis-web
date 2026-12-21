@@ -49,7 +49,7 @@ src/
 │  ├─ about/                 關於我們各區塊
 │  ├─ placement/             中小學插班各區塊
 │  ├─ courses/               線上課程總覽、Prep ~ Year 6、報名頁各區塊
-│  └─ concierge/             在地服務各區塊、側邊目錄（client）
+│  └─ concierge/             在地服務各區塊
 └─ lib/
    ├─ site-config.ts         LINE 連結、主選單、社群連結（改選單只改這裡）
    ├─ articles.ts            文章資料（之後改成 MDX）

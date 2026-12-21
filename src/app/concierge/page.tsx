@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import emuButler from "@/assets/emu-butler-3.png";
-import { ConciergeMobileNav, ConciergeSideNav } from "@/components/concierge/concierge-nav";
 import {
   AcademicSection,
   ButlerSection,
@@ -36,18 +35,11 @@ export default function ConciergePage() {
         imageAlt="當管家的鴯鶓"
       />
 
-      <ConciergeMobileNav />
-
-      <div className="mx-auto flex max-w-7xl gap-12 px-4 py-16 md:py-20">
-        <ConciergeSideNav />
-        <div className="min-w-0 flex-1 space-y-24">
-          <ButlerSection />
-          <AcademicSection />
-          <LivingSection />
-          <CityTourSection />
-          <DiscountSection />
-        </div>
-      </div>
+      <ButlerSection />
+      <AcademicSection />
+      <LivingSection />
+      <CityTourSection />
+      <DiscountSection />
 
       <CTABand
         title="不確定需要哪些服務？"
