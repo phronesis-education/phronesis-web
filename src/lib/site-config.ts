@@ -5,6 +5,13 @@
 
 export const SITE_NAME = "實聿國際教育 Phronesis Education";
 export const SITE_URL = "https://www.phronesis-education.com";
+/**
+ * 是否允許搜尋引擎收錄。預設不收錄（測試期間）。
+ * 正式上線時，在 Netlify 環境變數設 ALLOW_INDEXING=true 並重新部署。
+ * 只在伺服器端與建置時讀得到，不要在 "use client" 元件裡用。
+ */
+export const ALLOW_INDEXING = process.env.ALLOW_INDEXING === "true";
+
 export const LINE_URL = "https://line.me/R/ti/p/@259spiqw";
 
 export type NavLink = { label: string; href: string };

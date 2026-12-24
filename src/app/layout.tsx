@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Noto_Sans_TC } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { SITE_NAME, SITE_URL } from "@/lib/site-config";
+import { ALLOW_INDEXING, SITE_NAME, SITE_URL } from "@/lib/site-config";
 import "./globals.css";
 
 // 中文字形檔很大，不預載，改由 next/font 自動託管與分段載入
@@ -22,6 +22,8 @@ export const metadata: Metadata = {
   description:
     "實聿國際教育提供澳洲中小學插班、線上課程與在地學習支援，陪伴孩子與家長走好每一步。",
   authors: [{ name: "實聿國際教育" }],
+  // 測試期間加 noindex，正式上線改環境變數 ALLOW_INDEXING=true
+  robots: ALLOW_INDEXING ? undefined : { index: false, follow: false },
   openGraph: {
     type: "website",
     locale: "zh_TW",
