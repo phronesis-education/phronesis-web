@@ -1,9 +1,9 @@
 import type { StaticImageData } from "next/image";
 import aeasApplicationCover from "@/assets/articles/aeas-application-cover.jpg";
 
-/** 所有文字都可以用 **粗體** 標記重點 */
+/** 所有文字都可以用 **粗體** 標記重點，表格內可以用 \n 換行 */
 export type ArticleBlock =
-  | { type: "p" | "h2" | "h3" | "callout"; text: string }
+  | { type: "p" | "h2" | "h3" | "callout" | "note"; text: string }
   | { type: "ul" | "ol"; items: string[] }
   | { type: "table"; caption: string; head: string[]; rows: string[][] };
 
@@ -77,29 +77,66 @@ export const articles: Article[] = [
   },
   {
     slug: "vce-guide",
-    title: "了解 VCE：澳洲升學考試制度詳解",
+    title: "認識 VCE：澳洲升學考試制度詳解",
     category: "VCE 升學",
     date: "2026-09-14",
     excerpt:
-      "VCE 是維多利亞州的高中畢業證書，也是申請澳洲大學的依據。這篇拆解 VCE 的科目選擇與 ATAR 計分方式。",
+      "VCE 是維多利亞州的主要高中畢業資格證書，也是申請大學的重要學歷證明。這篇整理 VCE 如何運作，以及和台灣學測的不同。",
     blocks: [
+      { type: "h2", text: "什麼是 VCE？（維多利亞州教育證書）" },
       {
-        type: "p",
-        text: "VCE（Victorian Certificate of Education）是維多利亞州的高中畢業證書，也是申請澳洲大學的主要依據。孩子會在十一、十二年級修讀多門科目，最後依成績換算出 ATAR 排名。",
+        type: "ul",
+        items: [
+          "**VCE**，全名為 Victorian Certificate of Education，是澳洲維多利亞州的主要高中畢業資格證書。",
+          "VCE 是維州學生的「高中畢業門票」，也是申請大學、技職學院（TAFE），甚至進入職場的重要學歷證明。",
+          "學生通常會在高二、三（Year 11 ~ Year 12）兩年期間開始正式修讀 VCE 課程。類似台灣學生的高二、三年級，準備學測的時期。",
+        ],
       },
-      { type: "h2", text: "ATAR 怎麼算" },
+      { type: "h2", text: "VCE 如何運作？跟台灣的學測有什麼不同？" },
       {
-        type: "p",
-        text: "ATAR 是一個介於 0 到 99.95 的排名百分比，代表孩子在同年齡層的位置而不是分數。大學科系會訂出最低 ATAR 門檻，熱門科系如醫學、法律通常要求很高。",
+        type: "table",
+        caption: "VCE 與台灣學測比較",
+        head: ["", "VCE（維多利亞州教育證書）", "台灣學測"],
+        rows: [
+          [
+            "考試性質",
+            "非一次性考試，而是結合兩年課程的平時成績，與畢業前的統一考試",
+            "一次大考，主要決定學生的升學機會",
+          ],
+          [
+            "課程結構",
+            "多門科目，學生可根據**興趣與未來志向選課**，分為 4 個單元：\n・Unit 1 和 Unit 2：Year 11\n・Unit 3 和 Unit 4：Year 12",
+            "高中固定修習所有科目，在高三統一參加學測或分科測驗",
+          ],
+          [
+            "選課彈性",
+            "**高**，學生可以專注於自己擅長或感興趣的科目",
+            "低，學生幾乎需修習所有科目",
+          ],
+          [
+            "評分方式",
+            "由兩部分組成：\n・校內評量：作業、報告、小考等\n・全州統一考試（External Exams）",
+            "以學測、分科測驗成績為主",
+          ],
+          ["英文要求", "必修英文科目，非母語者可選 **EAL**", "英文為必考科目"],
+          [
+            "升學依據",
+            "最終總成績由校內評量與全州統一考試共同計算，產生 ATAR* 排名",
+            "學測成績大幅度影響學生的升學選擇",
+          ],
+        ],
       },
-      { type: "h2", text: "給國際學生的重點" },
       {
-        type: "p",
-        text: "國際學生通常會選修 EAL（英語為附加語言）替代一般英文，減輕語言負擔。選課時也要注意各科目的加分機制，適當搭配可以讓整體排名更有利。",
+        type: "note",
+        text: "* ATAR 是一種「學生相對學業排名」的指標，類似台灣的排名百分比",
       },
+      { type: "h2", text: "實聿教學團隊熟悉 VCE 考試節奏 & 評分標準" },
       {
-        type: "p",
-        text: "想提早為 VCE 做準備？我們提供線上一對一學科輔導，歡迎加入 LINE 了解課程安排。",
+        type: "ul",
+        items: [
+          "我們長期陪伴學生分析考試困難點、制定突破策略",
+          "我們善於協助非英語母語者學生，設計適切且實用的學習課程",
+        ],
       },
     ],
   },

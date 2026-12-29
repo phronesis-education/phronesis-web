@@ -31,6 +31,12 @@ function Block({ block }: { block: ArticleBlock }) {
           <RichText text={block.text} />
         </p>
       );
+    case "note":
+      return (
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          <RichText text={block.text} />
+        </p>
+      );
     case "ul":
     case "ol": {
       const List = block.type;
@@ -59,7 +65,7 @@ function Block({ block }: { block: ArticleBlock }) {
                   scope="col"
                   className="border border-border bg-cream px-4 py-3 font-bold text-coffee"
                 >
-                  {cell}
+                  {cell || <span className="sr-only">項目</span>}
                 </th>
               ))}
             </tr>
@@ -82,7 +88,7 @@ function Block({ block }: { block: ArticleBlock }) {
                   ) : (
                     <td
                       key={i}
-                      className="block px-4 py-3 md:table-cell md:border md:border-border"
+                      className="block whitespace-pre-line px-4 py-3 md:table-cell md:border md:border-border"
                     >
                       {row.length > 2 && (
                         <span className="block text-sm text-muted-foreground md:hidden">
