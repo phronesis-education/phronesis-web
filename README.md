@@ -41,7 +41,7 @@ src/
 │  ├─ about/ faq/ placement/ 關於我們、常見問題、中小學插班（已完成）
 │  │                         placement/ 下的 school-guide、partner-schools、short-term 是建置中頁面
 │  ├─ concierge/             在地服務（已完成）
-│  └─ articles/ 與 articles/[slug]/（文章列表與 13 篇文章內頁，build 時產生靜態頁）
+│  └─ articles/ 與 articles/[slug]/（文章列表與文章內頁，build 時產生靜態頁）
 ├─ components/
 │  ├─ layout/                header（client）、footer
 │  ├─ shared/                CTABand、PageHero、SectionHeading、LineButton、WaveDivider、FAQItem、ClassroomCarousel、ComingSoonPage（給訪客看的建置中頁）、圖示

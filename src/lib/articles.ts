@@ -3,15 +3,10 @@ import { australiaPrimarySchool } from "@/content/articles/australia-primary-sch
 import { australiaHighSchool } from "@/content/articles/australia-high-school";
 import { vceGuide } from "@/content/articles/vce-guide";
 import { vceEal } from "@/content/articles/vce-eal";
-import { aeasGuide } from "@/content/articles/aeas-guide";
 import { melbourneSelectiveSchools } from "@/content/articles/melbourne-selective-schools";
 import { nossalHighExperience } from "@/content/articles/nossal-high-experience";
 import { aeasWritingTips } from "@/content/articles/aeas-writing-tips";
 import { studyAbroadFirstSteps } from "@/content/articles/study-abroad-first-steps";
-import { australiaSchoolSystem } from "@/content/articles/australia-school-system";
-import { publicVsPrivate } from "@/content/articles/public-vs-private";
-import { whatIsImmersion } from "@/content/articles/what-is-immersion";
-import { guardianAndHomestay } from "@/content/articles/guardian-and-homestay";
 
 /** 所有文字都可以用 **粗體** 標記重點，表格內可以用 \n 換行 */
 export type ArticleBlock =
@@ -38,15 +33,10 @@ export const articles: Article[] = [
   australiaHighSchool,
   vceGuide,
   vceEal,
-  aeasGuide,
   melbourneSelectiveSchools,
   nossalHighExperience,
   aeasWritingTips,
   studyAbroadFirstSteps,
-  australiaSchoolSystem,
-  publicVsPrivate,
-  whatIsImmersion,
-  guardianAndHomestay,
 ];
 
 export function getArticle(slug: string) {

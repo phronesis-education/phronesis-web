@@ -7,7 +7,7 @@ import { ArticleBody } from "@/components/articles/article-body";
 import { CTABand } from "@/components/shared/cta-band";
 import { articles, getArticle } from "@/lib/articles";
 
-// 13 篇文章在 build 時全部產生成靜態頁
+// 所有文章在 build 時全部產生成靜態頁
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
 }
