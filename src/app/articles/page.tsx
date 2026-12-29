@@ -5,13 +5,12 @@ import { PageHero } from "@/components/shared/page-hero";
 import { articles } from "@/lib/articles";
 
 export const metadata: Metadata = {
-  // 套用 layout 範本，輸出「澳洲教育資訊｜實聿國際教育」
-  // TODO: 請確認頁面名稱，Header 選單寫「澳洲升學全攻略」，原稿頁面寫「澳洲教育資訊」
-  title: "澳洲教育資訊",
+  // 套用 layout 範本，輸出「澳洲升學全攻略｜實聿國際教育」
+  title: "澳洲升學全攻略",
   description:
     "澳洲中小學學制、選校指南、插班入門與生活安排等實用文章，幫助家長做出最安心的留學決定。",
   openGraph: {
-    title: "澳洲教育資訊｜實聿國際教育",
+    title: "澳洲升學全攻略｜實聿國際教育",
     description: "澳洲中小學學制、選校、插班與生活安排的實用指南。",
   },
   alternates: { canonical: "/articles" },
@@ -21,7 +20,7 @@ export default function ArticlesPage() {
   return (
     <>
       <PageHero
-        label="澳洲教育資訊"
+        label="澳洲升學全攻略"
         title="留學前先懂澳洲，"
         highlight="決定才不會後悔"
         description="學制、選校、插班與生活安排，我們把家長最關心的問題整理成文章，陪您一步步了解澳洲教育。"

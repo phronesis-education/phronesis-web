@@ -44,7 +44,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition hover:text-coffee"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
-          澳洲教育資訊
+          澳洲升學全攻略
         </Link>
         <div className="mt-6 flex items-center gap-3 text-xs">
           <span className="rounded-full bg-cream px-3 py-1 font-medium text-coffee">

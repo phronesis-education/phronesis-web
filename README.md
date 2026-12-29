@@ -81,7 +81,7 @@ src/
 - [ ] Lovable CDN 上還沒下載的素材：hero 影片（hero-video.mp4）、phronesis-hero.png、koala-hero.png，原稿頁面目前都沒用到，可能不需要（課堂照片、founder-emu、kangaroo-main、koala-school、價目 PDF 已下載）
 - [ ] 文章改用 MDX、sitemap.ts、robots.ts、og:image、Squarespace 舊網址 301 轉址
 - [ ] GA4 與 LINE 按鈕點擊追蹤
-- [ ] 文章頁名稱統一：Header 選單寫「澳洲升學全攻略」，頁面標題寫「澳洲教育資訊」
+- [x] 文章頁名稱統一為「澳洲升學全攻略」（選單、首頁、列表頁、文章返回連結）
 - [ ] 文章日期換成真實發布日期（目前是原稿的日期，`articles.ts`）
 - [ ] 常見問題頁 CTA 標題「看完文章還有疑問？」看起來是從文章頁複製來的，要換一句
 - [ ] 課程名稱「Year 7 ~ Year 10」和價目 PDF 的 Year 7 ~ 9、Year 10 ~ 12 對不上
