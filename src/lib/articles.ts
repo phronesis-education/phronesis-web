@@ -6,6 +6,7 @@ import { vceEal } from "@/content/articles/vce-eal";
 import { melbourneSelectiveSchools } from "@/content/articles/melbourne-selective-schools";
 import { nossalHighExperience } from "@/content/articles/nossal-high-experience";
 import { aeasWritingTips } from "@/content/articles/aeas-writing-tips";
+import { mentoneGirlsGrammar } from "@/content/articles/mentone-girls-grammar";
 import { studyAbroadFirstSteps } from "@/content/articles/study-abroad-first-steps";
 
 /** 所有文字都可以用 **粗體** 標記重點，表格內可以用 \n 換行 */
@@ -37,6 +38,7 @@ export const articles: Article[] = [
   nossalHighExperience,
   aeasWritingTips,
   studyAbroadFirstSteps,
+  mentoneGirlsGrammar,
 ];
 
 export function getArticle(slug: string) {
