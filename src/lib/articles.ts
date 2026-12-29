@@ -17,6 +17,7 @@ import { guardianAndHomestay } from "@/content/articles/guardian-and-homestay";
 export type ArticleBlock =
   | { type: "p" | "h2" | "h3" | "callout" | "note"; text: string }
   | { type: "ul" | "ol"; items: string[] }
+  | { type: "image"; src: StaticImageData; alt: string; caption: string }
   | { type: "table"; caption: string; head: string[]; rows: string[][] };
 
 export interface Article {

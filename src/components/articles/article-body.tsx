@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ArticleBlock } from "@/lib/articles";
 
 /** 把 **文字** 轉成粗體 */
@@ -52,6 +53,22 @@ function Block({ block }: { block: ArticleBlock }) {
         </List>
       );
     }
+    case "image":
+      // 圖片不放大超過原始寬度，避免變模糊
+      return (
+        <figure>
+          <Image
+            src={block.src}
+            alt={block.alt}
+            sizes={`(min-width: 768px) ${Math.min(block.src.width, 736)}px, 100vw`}
+            style={{ maxWidth: block.src.width }}
+            className="mx-auto h-auto w-full rounded-xl border border-border"
+          />
+          <figcaption className="mt-3 text-center text-sm text-muted-foreground">
+            {block.caption}
+          </figcaption>
+        </figure>
+      );
     case "table":
       // 手機改成一列一張卡片，不用左右滑動
       return (
@@ -107,7 +124,7 @@ function Block({ block }: { block: ArticleBlock }) {
   }
 }
 
-/** 文章內文：段落、標題、清單、重點框、表格 */
+/** 文章內文：段落、標題、清單、重點框、圖片、表格 */
 export function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
   return (
     <div className="mt-10 space-y-6">
