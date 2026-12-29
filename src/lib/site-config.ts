@@ -68,7 +68,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
 export const SOCIAL_LINKS: Record<"line" | "instagram" | "facebook" | "threads", string | null> = {
   line: LINE_URL,
   instagram: "https://www.instagram.com/phronesis_education/",
-  // TODO: 填入實聿的 Facebook 粉專網址，填好後 Footer 就會出現 Facebook 圖示
-  facebook: null,
+  facebook: "https://www.facebook.com/phronesis.education.au/",
   threads: "https://www.threads.com/@phronesis_education",
 };
