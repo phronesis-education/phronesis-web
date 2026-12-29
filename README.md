@@ -52,7 +52,7 @@ src/
 │  └─ concierge/             在地服務各區塊
 └─ lib/
    ├─ site-config.ts         LINE 連結、主選單、社群連結（改選單只改這裡）
-   ├─ articles.ts            文章資料（之後改成 MDX）
+   ├─ articles.ts            文章型別與清單（內容在 src/content/articles/，一篇一個檔案）
    └─ faq.ts                 常見問題頁的問答資料
 ```
 
@@ -82,7 +82,7 @@ src/
 - [ ] 文章改用 MDX、sitemap.ts、robots.ts、og:image、Squarespace 舊網址 301 轉址
 - [ ] GA4 與 LINE 按鈕點擊追蹤
 - [x] 文章頁名稱統一為「澳洲升學全攻略」（選單、首頁、列表頁、文章返回連結）
-- [ ] 文章日期換成真實發布日期（目前是原稿的日期，`articles.ts`）
+- [ ] 文章日期換成真實發布日期（目前是原稿的日期，在 `src/content/articles/` 各篇檔案裡）
 - [ ] 常見問題頁 CTA 標題「看完文章還有疑問？」看起來是從文章頁複製來的，要換一句
 - [ ] 課程名稱「Year 7 ~ Year 10」和價目 PDF 的 Year 7 ~ 9、Year 10 ~ 12 對不上
 - [ ] 報名頁寫免費程度評估，但價目 PDF 是付費試聽價，確認哪個對

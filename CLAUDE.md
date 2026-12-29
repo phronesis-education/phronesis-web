@@ -29,7 +29,9 @@ Phronesis Education 的正式官網，從 Lovable 設計稿搬移到 Next.js。
 - src/components/shared/：共用元件（CTABand、PageHero、SectionHeading、LineButton、WaveDivider）
 - src/components/home/：首頁各區塊
 - src/lib/site-config.ts：LINE 連結、主選單、社群連結
-- src/lib/articles.ts：文章資料
+- src/content/articles/：文章內容，一篇一個檔案，檔名就是網址
+- src/lib/articles.ts：文章型別與清單（新增文章要加進清單，順序就是列表順序）
+- src/assets/articles/：文章圖片，一篇一個資料夾
 - src/assets/：圖片素材
 
 ## 寫程式的規則
