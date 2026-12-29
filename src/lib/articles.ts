@@ -1,4 +1,11 @@
-export type ArticleBlock = { type: "p" | "h2"; text: string };
+import type { StaticImageData } from "next/image";
+import aeasApplicationCover from "@/assets/articles/aeas-application-cover.jpg";
+
+/** 所有文字都可以用 **粗體** 標記重點 */
+export type ArticleBlock =
+  | { type: "p" | "h2" | "h3" | "callout"; text: string }
+  | { type: "ul" | "ol"; items: string[] }
+  | { type: "table"; caption: string; head: string[]; rows: string[][] };
 
 export interface Article {
   slug: string;
@@ -6,6 +13,7 @@ export interface Article {
   category: string;
   date: string;
   excerpt: string;
+  cover?: { src: StaticImageData; alt: string };
   blocks: ArticleBlock[];
 }
 
@@ -237,29 +245,113 @@ export const articles: Article[] = [
   },
   {
     slug: "study-abroad-first-steps",
-    title: "想讓孩子去澳洲讀書？一篇搞懂 AEAS 考試與申請流程",
+    title: "孩子想去澳洲讀書？一篇搞懂 AEAS 考試＋申請流程",
     category: "留學規劃",
     date: "2026-08-22",
     excerpt:
-      "從目標確認、AEAS 考試到文件與簽證申請，用一篇把澳洲留學的完整路徑說清楚，幫您抓住每個時間點。",
+      "AEAS 考什麼、私校為什麼看重、什麼時候開始準備？從測驗內容、時程規劃到澳洲學校的入學時間，一篇搞懂。",
+    cover: {
+      src: aeasApplicationCover,
+      alt: "三位穿著制服的學生在紅磚校舍前聊天",
+    },
     blocks: [
+      { type: "h2", text: "什麼是 AEAS？" },
       {
         type: "p",
-        text: "決定讓孩子去澳洲讀書後，最先碰到的兩個關鍵字就是 AEAS 與申請流程。這篇用最精簡的方式，把從考試到入學的完整路徑一次說清楚。",
-      },
-      { type: "h2", text: "第一步：確認目標與時程" },
-      {
-        type: "p",
-        text: "先依孩子的年級、英文程度與家庭預算，決定公校或私校、長期或短期。多數私校建議提前一年以上準備，公校彈性較大但熱門學區同樣要先卡位。",
-      },
-      { type: "h2", text: "第二步：AEAS 考試與文件申請" },
-      {
-        type: "p",
-        text: "私校申請通常需要 AEAS 成績、在校成績單與推薦文件，部分學校還有面試。拿到錄取通知後，接著辦理學生簽證與監護、住宿安排。",
+        text: "根據**澳洲私校的學習需求**而設計的 AEAS 入學測驗，能夠更貼近學生在校園可能面臨的學習挑戰。",
       },
       {
         type: "p",
-        text: "每個家庭的時程與條件不同，歡迎加入 LINE，讓顧問為您規劃最合適的申請時間表。",
+        text: "**AEAS（Australian Education Assessment Services）**專為來自非英語系國家的學生設計，主要用於申請澳洲及紐西蘭共 300 所以上的私立與獨立中小學。",
+      },
+      {
+        type: "p",
+        text: "它不只是英文考試，而是更全面地評估學生的學習潛力。測驗內容包括：",
+      },
+      {
+        type: "ul",
+        items: [
+          "**英文能力**（閱讀、寫作、聽力、口說、詞彙）",
+          "**數學推理能力**",
+          "**非語文邏輯能力**（圖形推理與邏輯）",
+        ],
+      },
+      {
+        type: "callout",
+        text: "這份成績報告不只是錄取依據，更能幫助學校判斷學生是否需要加強英文，或是否需要先進入語言銜接課程，再銜接正式課程。",
+      },
+      { type: "h2", text: "私校為什麼看重 AEAS？" },
+      {
+        type: "ul",
+        items: [
+          "提供標準化、客觀的學生能力報告",
+          "協助學校決定是否錄取、該安排哪一個年級入學",
+          "確認學生是否需要先完成 10~30 週的英文銜接課程",
+          "確保學生能適應英文授課環境，順利銜接正規課程",
+        ],
+      },
+      { type: "p", text: "AEAS 會根據學生的程度及年紀，區分為三個考試級別：" },
+      {
+        type: "ul",
+        items: ["Year 4 ~ Year 6", "Year 7 ~ Year 9", "Year 10 ~ Year 12"],
+      },
+      { type: "h2", text: "AEAS 測驗內容與時間配置（總長約三小時）" },
+      {
+        type: "table",
+        caption: "AEAS 測驗內容與時間配置",
+        head: ["測驗部分", "測驗內容", "時間"],
+        rows: [
+          [
+            "**英文**能力測驗",
+            "詞彙、閱讀理解、寫作（約 200 字）、聽力、口說面談",
+            "約 2 小時",
+          ],
+          [
+            "**數學**推理能力",
+            "以邏輯與數學理解為主，不需要計算機、不考難度高的數學公式",
+            "約 30~45 分鐘",
+          ],
+          ["**非語文**邏輯能力", "圖形與邏輯推理題，幾乎不需語言理解", "約 30 分鐘"],
+        ],
+      },
+      { type: "h2", text: "什麼時候開始準備 AEAS 最合適？" },
+      {
+        type: "p",
+        text: "我們建議您在孩子入學前的 **12~18 個月**開始規劃，一方面能確保報名測驗與學校申請時程，另一方面更能預留科目補強、重考需要的時間彈性。",
+      },
+      { type: "h3", text: "建議時程規劃" },
+      {
+        type: "ol",
+        items: [
+          "**準備期（入學前 18 個月）：**加強英文、選校、規劃時間",
+          "**測驗期（入學前 12 個月內）：**參加 AEAS 考試",
+          "**申請期（取得 AEAS 成績後）：**提交申請，完成面談與英語課程（如需）",
+          "**簽證與準備期（獲得錄取後 2~3 個月）：**申辦學生簽證、安排住宿與行前準備",
+        ],
+      },
+      {
+        type: "callout",
+        text: "**範例：**2025 年就讀 Year 8，應在 2026 年中前完成 AEAS 考試，同年底完成申請、簽證，以便順利於 2027 年 1 月升讀澳洲 Year 10。",
+      },
+      { type: "h2", text: "澳洲學校的入學節點與申請時間（以墨爾本為主）" },
+      {
+        type: "table",
+        caption: "澳洲學校的入學節點與申請時間",
+        head: ["入學時間", "說明"],
+        rows: [
+          [
+            "**學年開始入學**（Term 1，1 月）",
+            "最主要入學時段。建議孩子從學年初加入，能更順暢地融入校園、參與完整的課程規劃。",
+          ],
+          [
+            "**學年年中入學**（Term 3，7 月）",
+            "少數學校接受。提供給課堂有空額、或接受語言課程銜接的學生於此時入學。",
+          ],
+          [
+            "**熱門**入學年級",
+            "Year 7（國中起點）、Year 9 或 Year 10（部分學校新增名額）、Year 10 ~ Year 12（國際學生常見入學節點）",
+          ],
+        ],
       },
     ],
   },

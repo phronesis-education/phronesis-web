@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { ArticleBody } from "@/components/articles/article-body";
 import { CTABand } from "@/components/shared/cta-band";
 import { articles, getArticle } from "@/lib/articles";
 
@@ -26,6 +28,7 @@ export async function generateMetadata({
       title: article.title,
       description: article.excerpt,
       publishedTime: article.date,
+      images: article.cover ? [article.cover.src.src] : undefined,
     },
     alternates: { canonical: `/articles/${article.slug}` },
   };
@@ -57,19 +60,16 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <h1 className="mt-4 text-3xl font-bold leading-snug text-foreground md:text-4xl">
           {article.title}
         </h1>
-        <div className="mt-10 space-y-6">
-          {article.blocks.map((block, i) =>
-            block.type === "h2" ? (
-              <h2 key={i} className="pt-4 text-2xl font-bold text-foreground">
-                {block.text}
-              </h2>
-            ) : (
-              <p key={i} className="text-base leading-loose text-foreground/90">
-                {block.text}
-              </p>
-            ),
-          )}
-        </div>
+        {article.cover && (
+          <Image
+            src={article.cover.src}
+            alt={article.cover.alt}
+            sizes="(min-width: 768px) 736px, 100vw"
+            preload
+            className="mt-8 h-auto w-full rounded-2xl"
+          />
+        )}
+        <ArticleBody blocks={article.blocks} />
       </article>
 
       <CTABand />
